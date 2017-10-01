@@ -16,7 +16,7 @@ We propose the following stages of a Haxe Project:
 * State a time limit for this stage, e.g. 1 week or 2 weeks.
 * Everyone is encouraged to share their ideas and concerns.
 * Comments should be relatively short. For distinct ideas/concerns, make distinct comments.
-* There should not be much discussion. Instead, we encourage participants to +1/-1 individual comments.
+* There should not be much discussion. Instead, we encourage participants to react with to individual comments emojis (👍 = agree, 👎 = disagree, 😕 = irrelevant/off-topic).
 * After the time limit expired, the issue is closed and locked.
 * The project lead goes through the comments and creates a summary.
 
