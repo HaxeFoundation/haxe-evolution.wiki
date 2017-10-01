@@ -42,6 +42,6 @@ We propose the following stages of a Haxe Project:
 
 ## Stage 4: Implementation
 
-* The titel of the issue from the previous state is edited to [stage4].
+* The title of the issue from the previous state is edited to [stage4].
 * A comment is made stating that implementation has begun, along with a time limit for this stage.
 * The team works on the implementation and eventually completes it. At that point, the issue can be closed as completed.
