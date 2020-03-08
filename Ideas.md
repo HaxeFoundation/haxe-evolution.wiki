@@ -1,0 +1,78 @@
+This is an incomplete list of ideas that are often brought up but have not yet become proposals due to a lack of detailed implementation details.
+
+### Typed metadata
+
+Metadata are prone to typos and type errors. For metadata which take arguments it is sometimes not clear what exactly the arguments should be. This is not only the case for the compiler, which at least has a list with `--help-metas`, but also for third-party libraries.
+
+A possible solution is to have a way to declare metadata along with its argument types. Then whenever metadata is applied, check if it was declared and do a proper type check.
+
+Unresolved questions:
+
+ - exact syntax for declaring typed metadata
+   - as module-level functions?
+   - as `typedef`s to a special parametrised type in the `haxe` package? (`typedef MyMeta = haxe.metadata.Build<arg1, arg2>`)
+   - as statically imported functions?
+   - declared via an initialisation macro?
+ - exact syntax for applying typed metadata - `@:foo` like it is done now, or e.g. `@!foo` (both have different backward compatibility-related issues)
+ - should untyped metadata (eventually) be deprecated?
+
+### Null-safe traversal operator `?.`
+
+As a further step towards null safety.
+
+```haxe
+var foo:Null<SomeObject> = getFooOrNull();
+
+foo?.name;
+// equivalent to
+(foo != null ? foo.name : null);
+
+foo?.bar?.baz?.hello;
+// equivalent to
+(foo != null && foo.bar != null && foo.bar.baz != null ? foo.bar.baz.hello : null);
+```
+
+Unresolved questions:
+
+ - how to parse this? (might conflict with the tertiary operator `?:` as well as some ambiguity with floating-point numbers, because `.1` is the same as `0.1`)
+
+### Explicit type parameters for function calls
+
+Allow specifying type parameters when calling a parametrised function.
+
+```haxe
+class Foo {
+  public static function example<T, U>(a:Null<T>, b:Null<U>):Void {
+    // do stuff
+  }
+}
+
+// then
+Foo.example<String, Int>(null, null);
+```
+
+Unresolved questions:
+
+ - how to parse this? (the [manual suggests](https://haxe.org/manual/type-system-type-parameters.html#trivia-type-parameters-in-expression-syntax) this conflicts with comparison operators)
+
+### Fix `@:multiType`
+
+`@:multiType` is messy, which makes it difficult to implement anything that uses `Map` generically.
+
+See #8746
+
+### Field-level dependencies
+
+Currently dependencies between modules are tracked on a per-module basis. Knowing which fields depend on which could help with:
+
+ - compiler cache (fewer cache invalidations needed)
+ - more robust static initialisation order (might still be target dependent)
+ - slightly better DCE?
+
+### Dependent types, HKTs
+
+Fancier type system improvements.
+
+Dependent types would allow properly implementing e.g. arbitrarily-sized matrix operations without having separate classes for each matrix dimension, because type parameters could be used to express the dimensions of the matrix, when known statically.
+
+Higher-kinded types would allow fancier collections, and more functional programming constructs.
