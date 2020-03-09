@@ -76,3 +76,13 @@ Fancier type system improvements.
 Dependent types would allow properly implementing e.g. arbitrarily-sized matrix operations without having separate classes for each matrix dimension, because type parameters could be used to express the dimensions of the matrix, when known statically.
 
 Higher-kinded types would allow fancier collections, and more functional programming constructs.
+
+### Parser-level macros
+
+Allowing macros defined in Haxe code to (partially) modify the behaviour of the parser itself. Would allow total control for the syntax of embedded DSLs, as well as library-enabled syntax extensions and syntactic sugar without clunky metadata.
+
+Unresolved questions:
+
+ - how to interact with the existing parser?
+ - when are parser macros introduced? only in HXMLs like initialisation macros?
+ - how to deal with this for LSP, IDE integration, or syntax highlighting?
