@@ -77,6 +77,8 @@ Dependent types would allow properly implementing e.g. arbitrarily-sized matrix 
 
 Higher-kinded types would allow fancier collections, and more functional programming constructs.
 
+A type system more completely modeled after [Hindley-Milner](https://en.wikipedia.org/wiki/Hindley%E2%80%93Milner_type_system) should resolve some unification issues (where explicit type hints are currently required in Haxe) and potentially allow us to get rid of `@:multiType`.
+
 ### Parser-level macros
 
 Allowing macros defined in Haxe code to (partially) modify the behaviour of the parser itself. Would allow total control for the syntax of embedded DSLs, as well as library-enabled syntax extensions and syntactic sugar without clunky metadata.
@@ -86,3 +88,11 @@ Unresolved questions:
  - how to interact with the existing parser?
  - when are parser macros introduced? only in HXMLs like initialisation macros?
  - how to deal with this for LSP, IDE integration, or syntax highlighting?
+
+### Function contracts
+
+(Possibly as an external tool.)
+
+[Contract programming](https://en.wikipedia.org/wiki/Design_by_contract) refers to designing functions by specifying their pre-conditions (expressing the requirements for their arguments and the state before entering the function) and their post-conditions (expressing the requirements for their return value and the state after exiting the function). Given a rich enough specification language, many important aspects of an API could be modeled. Such a contract can then be used with a static analysis tool and a logic solver (such as Z3) to verify that functions are used correctly according to their contracts, and show compile-time errors or warnings if problems are detected. There are existing solutions for other languages, e.g. the many frontends of the [Viper framework](https://www.pm.inf.ethz.ch/research/viper.html) which has its own specification language and takes care of interacting with a logic solver.
+
+As an additional benefit, the Haxe static analyser could perform some more aggressive optimisations based on the contracts of a function.
