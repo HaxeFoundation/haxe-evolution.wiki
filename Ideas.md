@@ -79,6 +79,22 @@ Higher-kinded types would allow fancier collections, and more functional program
 
 A type system more completely modeled after [Hindley-Milner](https://en.wikipedia.org/wiki/Hindley%E2%80%93Milner_type_system) should resolve some unification issues (where explicit type hints are currently required in Haxe) and potentially allow us to get rid of `@:multiType`.
 
+### Bottom type
+
+Adding a type that represents a function (or expression) that does not return. Examples include: `Sys.exit(0)`, `throw "foo"`, `while (true) { ... }`. Such a type would better represent some APIs. It could also fix some problems with function inlining, e.g.:
+
+```haxe
+function a():Int {
+  if (Math.random() > .5) return 5;
+  else b();
+}
+inline function b():Void {
+  throw "no luck";
+}
+```
+
+Currently the above only compiles if `b` is inlined, otherwise the compiler thinks that `a` does not return (or terminate) in all cases. If `b` were instead typed as `function b():Bottom`, the types should check out and the compiler should be happy even without inlining.
+
 ### Parser-level macros
 
 Allowing macros defined in Haxe code to (partially) modify the behaviour of the parser itself. Would allow total control for the syntax of embedded DSLs, as well as library-enabled syntax extensions and syntactic sugar without clunky metadata.
